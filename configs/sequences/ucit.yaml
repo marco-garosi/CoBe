@@ -1,0 +1,8 @@
+# UCIT in its standard order. Experiments refer to it as `sequence: ucit` (or `ucit[0:3]` for a slice).
+tasks:
+  - ucit/imagenet-r
+  - ucit/arxivqa
+  - ucit/vizwiz
+  - ucit/iconqa
+  - ucit/clevr
+  - ucit/flickr30k

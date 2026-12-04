@@ -1,0 +1,9 @@
+# UCIT, SAME, halfway replacement: LLaVA-1.5 7B learns tasks 1-3, Qwen2.5-VL 7B
+# replaces it and learns tasks 4-6. Transfer: CoBe (task bequests, no stored row).
+base: base.yaml
+name: ucit-same-llava-1.5-7b-to-qwen2.5-vl-7b-cobe
+tags: [ucit, same, cobe, halfway, llava-1.5-7b, qwen2.5-vl-7b]
+segments:
+- {model: llava-1.5-7b, tasks: 3}
+- {model: qwen2.5-vl-7b}
+transfer: {name: cobe}

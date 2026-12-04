@@ -1,0 +1,14 @@
+# Settings shared by the UCIT experiments.
+# Every state on every task seen so far (the seen-task average, the final average and BWT). MMBench dev EN
+# and MMStar, answered on all their questions right after the swap and at the end; the metrics report each
+# one's score on the questions that share no dataset with UCIT (score_on: clean)
+# and record the full-set score beside it. Switching score_on re-runs only the metrics.
+sequence: ucit
+seed: 42
+eval:
+  cells: [lower]
+  task_id_at_test: false
+  heldout:
+    sets: [mmbench, mmstar]
+    at: [swap, final]
+    score_on: clean

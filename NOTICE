@@ -1,0 +1,5 @@
+This project contains code adapted from the following open-source projects. Their licences apply to the adapted parts; the licence texts are in LICENSES/.
+
+- PRISM (LAMDA-CL/Prism), MIT License (LICENSES/PRISM-MIT.txt): the SAME continual-learning method in its authors' implementation (src/cobe/cl/same/), the UCIT instruction-file reader and scorers (src/cobe/benchmarks/ucit/, src/cobe/benchmarks/scoring/accuracy.py, src/cobe/benchmarks/scoring/caption.py), and the length-grouped training order (src/cobe/train/sampler.py).
+- LLaVA (haotian-liu/LLaVA), Apache License 2.0 (LICENSES/Apache-2.0.txt): the LLaVA-1.5 conversation template, label masking and image preprocessing (src/cobe/models/llava_1_5/), and the length-grouped sampler that PRISM takes from it (src/cobe/train/sampler.py).
+- transformers (huggingface/transformers), Apache License 2.0 (LICENSES/Apache-2.0.txt): the LLaMA tokenizer rules and CLIP image preprocessing of v4.31, re-implemented for LLaVA-1.5 (src/cobe/models/llava_1_5/).

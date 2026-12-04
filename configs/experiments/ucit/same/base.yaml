@@ -1,0 +1,7 @@
+# UCIT with SAME: the recipe of every model (exceptions per file).
+base: ../base.yaml
+cl_method: {name: same}
+# SAME's recipe trains on two GPUs (per-device batch 8 for the first task, then 6); answers are generated on two.
+resources:
+  cl.learn: {gpus: 2}
+  eval.generate: {gpus: 2}

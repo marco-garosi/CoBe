@@ -1,0 +1,92 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+authors = [
+  { name = "Marco Garosi" },
+  { name = "Niccolò Biondi" },
+  { name = "Tatiana Tommasi" },
+  { name = "Massimiliano Mancini" },
+  { name = "Elisa Ricci" },
+]
+name = "cobe"
+version = "0.1.0.dev0"
+description = "CoBe: compatible multimodal continual learning across model upgrades."
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "transformers==5.18.0",
+  "accelerate==1.15.0",
+  "safetensors>=0.8",
+  "huggingface-hub>=1.33",
+  "tokenizers>=0.23",
+  "sentencepiece>=0.2",
+  "pillow==12.3.0",
+  "numpy>=2.0",
+  "pydantic>=2.10",
+  "omegaconf>=2.3",
+  "pyyaml>=6",
+  "jaxtyping>=0.3",
+  "typer>=0.15",
+  "rich>=13",
+]
+
+[project.optional-dependencies]
+cpu = ["torch==2.14.1", "torchvision==0.29.1"]
+cu126 = ["torch==2.14.1", "torchvision==0.29.1"]
+cu130 = ["torch==2.14.1", "torchvision==0.29.1"]
+score = ["pycocoevalcap==1.2", "pycocotools>=2.0.8"]
+data = ["pyarrow>=17"]
+retrieval = ["pyarrow>=17"]
+baselines = ["nltk>=3.8"]
+all = ["cobe[score,data,retrieval,baselines]"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-timeout>=2.3",
+  "beartype>=0.20",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "pre-commit>=4",
+  "types-PyYAML",
+]
+
+[project.scripts]
+cobe = "cobe.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cobe"]
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cu126" }, { extra = "cu130" }]]
+constraint-dependencies = ["torch==2.14.1", "torchvision==0.29.1"]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu126", extra = "cu126" },
+  { index = "pytorch-cu130", extra = "cu130" },
+]
+torchvision = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu126", extra = "cu126" },
+  { index = "pytorch-cu130", extra = "cu130" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
